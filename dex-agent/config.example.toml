@@ -1,0 +1,87 @@
+# dex-agent configuration
+# Place this file at: ~/.config/dex-agent/config.toml
+# You can also pass a custom path via: dex-agent --config /path/to/config.toml
+#
+# api_key supports:
+#   - environment variable lookup: "env:GEMINI_API_KEY_1" (recommended)
+#   - literal string key:          "AIzaSy..."
+#
+# priority: lower number is tried first (unlimited entries supported).
+# cooldown_seconds: fallback cooldown when HTTP 429 lacks a Retry-After header.
+
+[agent]
+max_steps = 25
+bash_timeout_seconds = 60
+request_timeout_seconds = 90
+max_cooldown_wait_seconds = 30
+
+# --- Active Gemini Entries (4-slot failover pool) ---
+
+[[providers]]
+name = "gemini-lite-1"
+kind = "gemini"
+model = "gemini-3.5-flash-lite"
+api_key = "env:GEMINI_API_KEY_1"
+priority = 10
+cooldown_seconds = 60
+enabled = true
+
+[[providers]]
+name = "gemini-lite-2"
+kind = "gemini"
+model = "gemini-3.5-flash-lite"
+api_key = "env:GEMINI_API_KEY_2"
+priority = 20
+cooldown_seconds = 60
+enabled = true
+
+[[providers]]
+name = "gemini-flash-1"
+kind = "gemini"
+model = "gemini-3.8-flash"
+api_key = "env:GEMINI_API_KEY_3"
+priority = 30
+cooldown_seconds = 60
+enabled = true
+
+[[providers]]
+name = "gemini-flash-2"
+kind = "gemini"
+model = "gemini-3.8-flash"
+api_key = "env:GEMINI_API_KEY_4"
+priority = 40
+cooldown_seconds = 60
+enabled = true
+
+# --- Optional OpenAI-Compatible Failover Templates ---
+# Uncomment and set base_url + api_key to extend your failover chain.
+
+# [[providers]]
+# name = "deepseek-primary"
+# kind = "openai_compatible"
+# model = "deepseek-chat"
+# api_key = "env:DEEPSEEK_API_KEY"
+# base_url = "https://api.deepseek.com/v1"
+# priority = 50
+# cooldown_seconds = 60
+# enabled = true
+
+# [[providers]]
+# name = "openrouter-backup"
+# kind = "openai_compatible"
+# model = "google/gemini-2.5-flash"
+# api_key = "env:OPENROUTER_API_KEY"
+# base_url = "https://openrouter.ai/api/v1"
+# priority = 60
+# cooldown_seconds = 90
+# enabled = true
+
+# [[providers]]
+# name = "ollama-local"
+# kind = "openai_compatible"
+# model = "qwen2.5-coder:14b"
+# api_key = ""
+# base_url = "http://127.0.0.1:11434/v1"
+# priority = 100
+# cooldown_seconds = 15
+# enabled = true

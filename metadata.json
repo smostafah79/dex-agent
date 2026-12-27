@@ -1,0 +1,6 @@
+{
+  "name": "dex-agent Studio",
+  "description": "Production-ready Rust CLI AI coding & system-administration agent for Debian Linux with unlimited LLM provider failover, cooldown routing, and interactive workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
