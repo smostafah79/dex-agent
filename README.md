@@ -27,7 +27,7 @@ cargo --version
 
 ### 2. Clone & Build
 ```bash
-git clone [https://github.com/YOUR_USERNAME/dex-agent.git](https://github.com/YOUR_USERNAME/dex-agent.git)
+git clone [https://github.com/smostafah79/dex-agent.git](https://github.com/smostafah79/dex-agent.git)
 cd dex-agent
 cargo build --release
 ```
